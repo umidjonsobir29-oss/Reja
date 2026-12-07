@@ -49,11 +49,11 @@ app.set("view engine", "ejs");
 
 //4 Routingga bogliq codelar
 app.get("/", function(req, res) {
-    res.render("harid");
+    res.render("rejalar");
 });
 
 const server = http.createServer(app);
 let PORT = 3000;
 server.listen(PORT, function() {
-    console.log(`The Server is running succesfully on port: ${PORT}`);
+    console.log(`The Server is running succesfully on port: ${PORT}, http://localhost:${PORT}`);
 });
