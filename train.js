@@ -1,3 +1,27 @@
+//B - TASK
+
+/*
+Masalani izohi
+B - Task
+Shunday function tuzing, u 1ta string parametrga ega bolsin, hamda osha stringda qatnashgan raqamlarni sonini bizga return qilsin.
+*\
+function countDigits(str) {
+    let count = 0;
+
+    for (let i = 0; i < str.length; i++) {
+        if (str[i] >= '0' && str[i] <= '9') {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+console.log(countDigits("ad2a54y79wet0sfgb9")); // 7
+countDigits("12345");              // 5
+countDigits("hello");              // 0
+countDigits("a1b2c3");             // 3
+
 //A - TASK
 
 /*
