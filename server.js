@@ -6,11 +6,9 @@ let db;
 const connection = "mongodb+srv://umidjonsobir29_db_user:oGxPJKspIZ7x4BWo@andy.xpuxemb.mongodb.net/"
 
 mongodb.connect(
-    connectionString,
-    {
+    connection,{
         useNewUrlParser: true,
         useUnifiedTopology: true,
-
     },
     (err, client) => {
 if(err)  console.log("Error on connection MongoDB");
