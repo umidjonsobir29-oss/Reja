@@ -3,63 +3,53 @@
 MASALAN: const shop = new Shop(4, 5, 2); shop.qoldiq() return hozir 20:40da 4ta non, 5ta lagmon va 2ta cola mavjud! shop.sotish('non', 3) & shop.qabul('cola', 4) & shop.qoldiq() return hozir 20:50da 1ta non, 5ta lagmon va 6ta cola mavjud!
 *\
 
-class Shop {
-  constructor(non, lagmon, cola) {
-    this.products = {
-      non,
-      lagmon,
-      cola,
-    };
-  }
+const time = moment().format("h:mm");
 
-  // Hozirgi vaqtni olish
-  getTime() {
-    const now = new Date();
-    return now.toLocaleTimeString("uz-UZ", {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+class Shop {
+  constructor(non = 0, lagmon = 0, cola = 0) {
+    this.non = non;
+    this.lagmon = lagmon;
+    this.cola = cola;
   }
 
   qoldiq() {
-    return `Hozir ${this.getTime()}da ${this.products.non}ta non, ${this.products.lagmon}ta lagmon va ${this.products.cola}ta cola mavjud!`;
+    console.log(
+      Hozir ${time}da ${this.non}ta non, ${this.lagmon}ta lagmon, ${this.cola}ta cola mavjud!\n***,
+    );
   }
 
-  sotish(mahsulot, soni) {
-    if (this.products[mahsulot] >= soni) {
-      this.products[mahsulot] -= soni;
-      console.log(
-        `Hozir ${this.getTime()}da ${soni}ta ${mahsulot} sotildi.`
-      );
+  sotish(product, amount) {
+    if (!product  !Number.isInteger(amount)  amount <= 0) {
+      console.log(Mahsulot nomi va musbat son kiriting!);
+    } else if (["non", "lagmon", "cola"].includes(product)) {
+      this[product] -= amount;
+      console.log(${time}da ${amount}ta ${product} sotildi!\n***);
+      this.qoldiq();
+      return;
     } else {
-      console.log(
-        `Hozir ${this.getTime()}da omborda yetarli ${mahsulot} mavjud emas.`
-      );
+      console.log(Bizda ${product.toUpperCase()} mavjud emas!\n***);
     }
   }
 
-  qabul(mahsulot, soni) {
-    this.products[mahsulot] += soni;
-    console.log(
-      `Hozir ${this.getTime()}da ${soni}ta ${mahsulot} qabul qilindi.`
-    );
+  qabul(product, amount) {
+    if (!product  !Number.isInteger(amount)  amount <= 0) {
+      console.log(Mahsulot nomi va musbat son kiriting!);
+    } else if (["non", "lagmon", "cola"].includes(product)) {
+      this[product] += amount;
+      console.log(${time}da ${amount}ta ${product} qabul qilindi!\n***);
+      this.qoldiq();
+      return;
+    } else {
+      console.log(${product.toUpperCase()}ni qabul qila olmaymiz!\n***);
+    }
   }
 }
 
-// Sinab ko'ramiz
 const shop = new Shop(4, 5, 2);
 
-console.log(shop.qoldiq());
-// Hozir 20:40da 4ta non, 5ta lagmon va 2ta cola mavjud!
-
+shop.qoldiq();
 shop.sotish("non", 3);
-// Hozir 20:45da 3ta non sotildi.
-
 shop.qabul("cola", 4);
-// Hozir 20:46da 4ta cola qabul qilindi.
-
-console.log(shop.qoldiq());
-// Hozir 20:50da 1ta non, 5ta lagmon va 6ta cola mavjud!
 
 
 
