@@ -1,4 +1,4 @@
-// D - TASK
+// D - TASK 
 /*Shunday function tuzing, u 2ta string parametr ega bolsin, hamda agar har ikkala string bir hil harflardan iborat bolsa true aks holda false qaytarsin *\
 
 
