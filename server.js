@@ -3,7 +3,7 @@ const http = require("http");
 const mongodb = require("mongodb");
 
 let db;
-const connection = "mongodb+srv://umidjonsobir29_db_user:oGxPJKsplZ7x4BWo@andy.xpuxemb.mongodb.net/Reja"
+const connection = "mongodb+srv://umidjonsobir29_db_user:oGxPJKspIZ7x4BWo@andy.xpuxemb.mongodb.net/"
 
 mongodb.connect(
   connection,
@@ -12,7 +12,7 @@ mongodb.connect(
     useUnifiedTopology: true,
   },
   (err, client) => {
-    if (err) console.log("Error on connection MongoDB");
+    if (err) console.log("Error on connection MongoDB",);
     else {
       console.log("MongoDB connection succeed");
       module.exports = client;
