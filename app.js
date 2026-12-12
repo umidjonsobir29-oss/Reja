@@ -137,8 +137,12 @@ app.post("/create-item", (req, res) => {
   //ToDo: code with db here
   console.log(req.body);
   const new_reja = req.body.reja;
+
   db.collection("plans").insertOne({ reja: new_reja }, (err, data) => {
-    console.log(data.ops);
+    if(err) {
+      console.log("ERROR", err)
+    };
+    console.log("ishladi");
     res.json(data.ops[0]);
   });
 });
@@ -159,13 +163,13 @@ app.post("/delete-item",(req,res) => {
 
 });
 
-app.post(("/edit-item", (req,res) => {
+app.post("/edit-item", (req,res) => {
   const data = req.body;
   console.log(data);
   db.collection("plans").findOneAndUpdate({_id: new mongodb.ObjectId(data.id)}, {$set:{reja: data.new_input}}, function(err,data) {
     res.json({state: "succes"});
   });
-}));
+});
 
 app.get("/", function (req, res) {
   console.log("user entered /");
